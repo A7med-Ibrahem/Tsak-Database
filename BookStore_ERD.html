@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BookStore ERD</title>
+<style>
+  body { margin: 0; background: #fff; font-family: Arial, sans-serif; }
+  svg { display: block; }
+  .entity rect { fill: #fff; stroke: #000; stroke-width: 2; }
+  .entity text { font-size: 13px; font-weight: bold; text-anchor: middle; dominant-baseline: middle; }
+  .attr ellipse { fill: #fff; stroke: #000; stroke-width: 1.5; }
+  .attr text { font-size: 11px; text-anchor: middle; dominant-baseline: middle; }
+  .rel polygon { fill: #fff; stroke: #000; stroke-width: 1.5; }
+  .rel text { font-size: 11px; text-anchor: middle; dominant-baseline: middle; }
+  line { stroke: #000; stroke-width: 1.5; }
+</style>
+</head>
+<body>
+<svg width="1100" height="820" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- ===== CUSTOMERS ===== -->
+  <g class="entity">
+    <rect x="80" y="340" width="120" height="40" />
+    <text x="140" y="360">Customers</text>
+  </g>
+  <!-- attrs -->
+  <g class="attr">
+    <ellipse cx="60" cy="230" rx="45" ry="22"/><text x="60" y="230">CustomerID</text>
+    <line x1="80" y1="340" x2="60" y2="252"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="140" cy="230" rx="38" ry="22"/><text x="140" y="230">FullName</text>
+    <line x1="140" y1="340" x2="140" y2="252"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="220" cy="230" rx="28" ry="22"/><text x="220" y="230">Email</text>
+    <line x1="180" y1="340" x2="220" y2="252"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="40" cy="420" rx="24" ry="22"/><text x="40" y="420">City</text>
+    <line x1="80" y1="360" x2="64" y2="420"/>
+  </g>
+
+  <!-- ===== AUTHORS ===== -->
+  <g class="entity">
+    <rect x="820" y="100" width="110" height="40" />
+    <text x="875" y="120">Authors</text>
+  </g>
+  <g class="attr">
+    <ellipse cx="790" cy="40" rx="40" ry="22"/><text x="790" y="40">AuthorID</text>
+    <line x1="820" y1="100" x2="790" y2="62"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="875" cy="40" rx="45" ry="22"/><text x="875" y="40">AuthorName</text>
+    <line x1="875" y1="100" x2="875" y2="62"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="960" cy="40" rx="35" ry="22"/><text x="960" y="40">Country</text>
+    <line x1="930" y1="100" x2="960" y2="62"/>
+  </g>
+
+  <!-- ===== CATEGORIES ===== -->
+  <g class="entity">
+    <rect x="820" y="340" width="120" height="40" />
+    <text x="880" y="360">Categories</text>
+  </g>
+  <g class="attr">
+    <ellipse cx="840" cy="430" rx="45" ry="22"/><text x="840" y="430">CategoryID</text>
+    <line x1="850" y1="380" x2="840" y2="408"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="960" cy="430" rx="52" ry="22"/><text x="960" y="430">CategoryName</text>
+    <line x1="930" y1="380" x2="960" y2="408"/>
+  </g>
+
+  <!-- ===== BOOKS ===== -->
+  <g class="entity">
+    <rect x="430" y="220" width="90" height="40" />
+    <text x="475" y="240">Books</text>
+  </g>
+  <g class="attr">
+    <ellipse cx="360" cy="150" rx="33" ry="22"/><text x="360" y="150">BookID</text>
+    <line x1="440" y1="225" x2="360" y2="172"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="475" cy="150" rx="24" ry="22"/><text x="475" y="150">Title</text>
+    <line x1="475" y1="220" x2="475" y2="172"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="570" cy="150" rx="26" ry="22"/><text x="570" y="150">Price</text>
+    <line x1="510" y1="225" x2="570" y2="172"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="640" cy="150" rx="26" ry="22"/><text x="640" y="150">Stock</text>
+    <line x1="520" y1="224" x2="640" y2="172"/>
+  </g>
+
+  <!-- ===== ORDERS ===== -->
+  <g class="entity">
+    <rect x="280" y="340" width="90" height="40" />
+    <text x="325" y="360">Orders</text>
+  </g>
+  <g class="attr">
+    <ellipse cx="260" cy="440" rx="35" ry="22"/><text x="260" y="440">OrderID</text>
+    <line x1="290" y1="380" x2="260" y2="418"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="355" cy="440" rx="42" ry="22"/><text x="355" y="440">OrderDate</text>
+    <line x1="325" y1="380" x2="355" y2="418"/>
+  </g>
+
+  <!-- ===== ORDER ITEMS ===== -->
+  <g class="entity">
+    <rect x="410" y="480" width="110" height="40" />
+    <text x="465" y="500">OrderItems</text>
+  </g>
+  <g class="attr">
+    <ellipse cx="360" cy="580" rx="48" ry="22"/><text x="360" y="580">OrderItemID</text>
+    <line x1="420" y1="520" x2="360" y2="558"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="465" cy="590" rx="35" ry="22"/><text x="465" y="590">Quantity</text>
+    <line x1="465" y1="520" x2="465" y2="568"/>
+  </g>
+  <g class="attr">
+    <ellipse cx="570" cy="580" rx="46" ry="22"/><text x="570" y="580">PriceAtTime</text>
+    <line x1="510" y1="520" x2="570" y2="558"/>
+  </g>
+
+  <!-- ===== RELATIONSHIPS ===== -->
+
+  <!-- Customers -> places -> Orders -->
+  <g class="rel">
+    <polygon points="230,360 255,345 280,360 255,375" />
+    <text x="255" y="360">places</text>
+  </g>
+  <line x1="200" y1="360" x2="230" y2="360"/>
+  <line x1="280" y1="360" x2="280" y2="360"/>
+
+  <!-- Orders -> contains -> OrderItems -->
+  <g class="rel">
+    <polygon points="370,430 395,415 420,430 395,445" />
+    <text x="395" y="430">contains</text>
+  </g>
+  <line x1="325" y1="380" x2="325" y2="430"/>
+  <line x1="325" y1="430" x2="370" y2="430"/>
+  <line x1="420" y1="430" x2="465" y2="480"/>
+
+  <!-- Books -> included in -> OrderItems -->
+  <g class="rel">
+    <polygon points="465,380 490,365 515,380 490,395" />
+    <text x="490" y="380">includes</text>
+  </g>
+  <line x1="475" y1="260" x2="475" y2="365"/>
+  <line x1="515" y1="380" x2="515" y2="480"/>
+
+  <!-- Authors -> writes -> Books -->
+  <g class="rel">
+    <polygon points="680,220 705,205 730,220 705,235" />
+    <text x="705" y="220">writes</text>
+  </g>
+  <line x1="875" y1="140" x2="875" y2="220"/>
+  <line x1="875" y1="220" x2="730" y2="220"/>
+  <line x1="680" y1="220" x2="520" y2="240"/>
+
+  <!-- Categories -> classifies -> Books -->
+  <g class="rel">
+    <polygon points="660,320 685,305 710,320 685,335" />
+    <text x="685" y="320">classifies</text>
+  </g>
+  <line x1="880" y1="340" x2="880" y2="320"/>
+  <line x1="880" y1="320" x2="710" y2="320"/>
+  <line x1="660" y1="320" x2="520" y2="260"/>
+
+  <!-- Cardinality labels -->
+  <text x="205" y="350" font-size="12">1</text>
+  <text x="268" y="350" font-size="12">M</text>
+  <text x="332" y="415" font-size="12">1</text>
+  <text x="375" y="415" font-size="12">M</text>
+  <text x="480" y="275" font-size="12">1</text>
+  <text x="500" y="470" font-size="12">M</text>
+  <text x="740" y="210" font-size="12">1</text>
+  <text x="530" y="235" font-size="12">M</text>
+  <text x="720" y="310" font-size="12">1</text>
+  <text x="530" y="255" font-size="12">M</text>
+
+</svg>
+</body>
+</html>
